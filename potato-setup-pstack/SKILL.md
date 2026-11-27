@@ -71,7 +71,7 @@ arena cross-judge pool: opus, fable, sonnet, haiku
 swarm workers: opus
 interrogate reviewers: opus, fable, sonnet, haiku
 thermos reviewers: opus
-potato-no-comments reviewer: opus
+no-comments reviewer: opus
 
 default effort: session
 session hook: on

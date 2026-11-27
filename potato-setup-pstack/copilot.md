@@ -49,7 +49,7 @@ Each tier question below writes every role in its row. The panel row's roles eac
 
 | Tier | Roles |
 | --- | --- |
-| Default | `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`, `swarm workers`, `thermos reviewers`, `potato-no-comments reviewer` |
+| Default | `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`, `swarm workers`, `thermos reviewers`, `no-comments reviewer` |
 | Strongest | `strongest judgment` |
 | Worker | `feature, refactoring` |
 | Panel | `arena runners`, `arena cross-judge pool`, `interrogate reviewers` |

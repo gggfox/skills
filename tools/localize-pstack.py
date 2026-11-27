@@ -8,6 +8,7 @@ The script:
 2. Copies each skill to potato-<name>, at the root of this repo.
 3. Copies the agents to potato-poteto-mode/agents/.
 4. Changes the skill names and the references in the Markdown files.
+   It keeps the model sheet roles and the phrases in KEEP_PROSE.
 5. Uses plain agent names, because ~/.claude/agents has no pstack: prefix.
 6. Makes poteto-agent read the skill from ~/.claude/skills first.
 
@@ -21,6 +22,11 @@ import sys
 PREFIX = "potato-"
 REPO = pathlib.Path(__file__).resolve().parent.parent
 MARKER = ".pstack-localized"
+# Prose that names a thing other than a skill of this repo.
+KEEP_PROSE = [
+    "Cursor's built-in /babysit",
+    "Layered technical-writing standard",
+]
 
 
 def main(src: pathlib.Path) -> None:
@@ -64,12 +70,22 @@ def main(src: pathlib.Path) -> None:
         # Other hyphenated names in prose: poteto-mode -> potato-poteto-mode.
         (re.compile(rf"(?<![\w/.-])({hyphenated})(?![\w-])"), PREFIX + r"\1"),
     ]
+    # Text that keeps its words. The model sheet roles must match sheet.awk.
+    sheet = (src / "skills" / "setup-pstack" / "scripts" / "sheet.awk").read_text()
+    keep = re.findall(r'roles\[\+\+n\] = "([^"]+)"', sheet)
+    if not keep:
+        sys.exit("No roles found in sheet.awk. Update the role search in this script.")
+    keep += KEEP_PROSE
     for name in skills:
         for path in (REPO / (PREFIX + name)).rglob("*.md"):
             text = path.read_text()
             new = text
+            for i, phrase in enumerate(keep):
+                new = new.replace(phrase, f"\0{i}\0")
             for pattern, repl in rules:
                 new = pattern.sub(repl, new)
+            for i, phrase in enumerate(keep):
+                new = new.replace(f"\0{i}\0", phrase)
             if new != text:
                 path.write_text(new)
 
