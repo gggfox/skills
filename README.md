@@ -14,6 +14,7 @@ A personal collection of agent skills for Claude Code.
 |---|---|---|---|
 | `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 4.10.0 (commit `b49177d`, 2026-11-18) | Apache-2.0 |
 | 39 skills, see [Notes for the Matt Pocock skills](#notes-for-the-matt-pocock-skills) | [mattpocock/skills](https://github.com/mattpocock/skills) | 1.3.2 (commit `bbadaa6`, 2026-11-27) | MIT |
+| 68 skills, see [Notes for the pstack skills](#notes-for-the-pstack-skills) | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | 0.9.158 (commit `1ab6b82`, 2026-11-26) | MIT |
 
 ## Install on a machine
 
@@ -64,6 +65,23 @@ The table shows the bucket of each skill.
 | `productivity` | Daily workflow tools that are not for code. The plugin includes these. | `grill-me`, `grilling`, `handoff`, `teach`, `to-questionnaire`, `wait-what`, `writing-for-agents` |
 | `misc` | Skills that the author uses rarely. | `git-guardrails-claude-code`, `migrate-to-shoehorn`, `scaffold-exercises`, `setup-pre-commit` |
 | `in-progress` | Beta skills. | `chief-of-staff`, `claude-handoff`, `loop-me`, `setup-ts-deep-modules`, `software-factory`, `writing-beats`, `writing-fragments`, `writing-shape` |
+
+## Notes for the pstack skills
+
+- pstack is Lauren Tan's (poteto) skill stack for Cursor, from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack). This repo uses the Claude Code port by Michael Denyer.
+- The skill files come from the `plugins/pstack/skills` folder of the source repo.
+- The agent files in `poteto-mode/agents/` come from the `plugins/pstack/agents` folder of the source repo.
+- `licenses/pstack-claude/` has the license and notice files of the source repo.
+- Start with `/poteto-mode`. It selects the correct workflow for the task. `/poteto-help` lists the skills.
+- Run `/setup-pstack` one time to write the model sheet `~/.claude/pstack-models.md`. It loads through `CLAUDE.md`.
+- The plugin hooks of the source repo are not installed. Thus the SessionStart hook does not tell Claude to use `poteto-mode` automatically.
+- Do not also install the `pstack` plugin. If you install the two, each skill shows two times.
+
+Local changes:
+
+1. The Matt Pocock skills already use the names `tdd` and `teach`. The pstack versions are `potato-tdd` and `potato-teach`. Their `name:` fields and the references in `poteto-help/` and `poteto-mode/playbooks/bug-fix.md` use the new names.
+2. The plugin calls its agents with a `pstack:` prefix, for example `pstack:poteto-agent`. Agents in `~/.claude/agents/` have no prefix. Thus the Claude Code files use the plain agent names. The files for other harnesses (`poteto-mode/references/*-tools.md`, `poteto-mode/references/grok.md`) have no changes.
+3. In `poteto-mode/agents/poteto-agent.md`, the agent first reads `~/.claude/skills/poteto-mode/SKILL.md`. Then it searches the plugin cache.
 
 ## Update a skill
 
