@@ -69,19 +69,33 @@ The table shows the bucket of each skill.
 ## Notes for the pstack skills
 
 - pstack is Lauren Tan's (poteto) skill stack for Cursor, from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack). This repo uses the Claude Code port by Michael Denyer.
+- All pstack skills have the prefix `potato-`, for example `potato-architect`. Type `/potato` to see them in the menu.
+- The 24 `potato-principle-*` skills set `user-invocable: false`. They do not show in the menu. `potato-poteto-mode` loads them when they apply.
 - The skill files come from the `plugins/pstack/skills` folder of the source repo.
-- The agent files in `poteto-mode/agents/` come from the `plugins/pstack/agents` folder of the source repo.
+- The agent files in `potato-poteto-mode/agents/` come from the `plugins/pstack/agents` folder of the source repo.
 - `licenses/pstack-claude/` has the license and notice files of the source repo.
-- Start with `/poteto-mode`. It selects the correct workflow for the task. `/poteto-help` lists the skills.
-- Run `/setup-pstack` one time to write the model sheet `~/.claude/pstack-models.md`. It loads through `CLAUDE.md`.
-- The plugin hooks of the source repo are not installed. Thus the SessionStart hook does not tell Claude to use `poteto-mode` automatically.
+- Start with `/potato-poteto-mode`. It selects the correct workflow for the task. `/potato-poteto-help` lists the skills.
+- Run `/potato-setup-pstack` one time to write the model sheet `~/.claude/pstack-models.md`. It loads through `CLAUDE.md`.
+- The plugin hooks of the source repo are not installed. Thus the SessionStart hook does not tell Claude to use `potato-poteto-mode` automatically.
 - Do not also install the `pstack` plugin. If you install the two, each skill shows two times.
 
-Local changes:
+The script [`tools/localize-pstack.py`](tools/localize-pstack.py) makes all local changes. Do not edit the pstack folders by hand. The script makes these changes:
 
-1. The Matt Pocock skills already use the names `tdd` and `teach`. The pstack versions are `potato-tdd` and `potato-teach`. Their `name:` fields and the references in `poteto-help/` and `poteto-mode/playbooks/bug-fix.md` use the new names.
-2. The plugin calls its agents with a `pstack:` prefix, for example `pstack:poteto-agent`. Agents in `~/.claude/agents/` have no prefix. Thus the Claude Code files use the plain agent names. The files for other harnesses (`poteto-mode/references/*-tools.md`, `poteto-mode/references/grok.md`) have no changes.
-3. In `poteto-mode/agents/poteto-agent.md`, the agent first reads `~/.claude/skills/poteto-mode/SKILL.md`. Then it searches the plugin cache.
+1. It copies each skill to `potato-<name>`. It changes the `name:` fields, the relative links, the slash commands, and the skill names in the Markdown files.
+2. It removes the `pstack:` prefix from the agent names, for example `pstack:poteto-agent`. Agents in `~/.claude/agents/` have no prefix.
+3. In `potato-poteto-mode/agents/poteto-agent.md`, the agent first reads `~/.claude/skills/potato-poteto-mode/SKILL.md`. Then it searches the plugin cache.
+
+To update the pstack skills, do these steps:
+
+1. Clone the source repo to a temporary folder.
+2. Run the script on the plugin folder of the clone.
+
+   ```bash
+   python3 tools/localize-pstack.py /path/to/pstack-claude/plugins/pstack
+   ```
+
+3. Link the new skills and agents. Use the commands in "Install on a machine".
+4. Update the version in the table above.
 
 ## Update a skill
 
