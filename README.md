@@ -1,0 +1,73 @@
+# skills
+
+A personal collection of agent skills for Claude Code.
+
+## Layout
+
+- Each skill is one folder at the root of this repo. The folder contains a `SKILL.md` file.
+- All files of a skill stay in its folder. If a skill uses subagents, their files are in `<skill>/agents/`.
+- If many skills come from one source repo, the license file of that repo is in `licenses/<source>/`.
+
+## Skills
+
+| Skill | Source | Version | License |
+|---|---|---|---|
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 4.10.0 (commit `b49177d`, 2026-11-18) | Apache-2.0 |
+| 39 skills, see [Notes for the Matt Pocock skills](#notes-for-the-matt-pocock-skills) | [mattpocock/skills](https://github.com/mattpocock/skills) | 1.3.2 (commit `bbadaa6`, 2026-11-27) | MIT |
+
+## Install on a machine
+
+Use symbolic links. Then the repo stays the single source of the skill files.
+
+1. Clone this repo.
+2. Link each skill folder into `~/.claude/skills/`.
+
+   ```bash
+   mkdir -p ~/.claude/skills && for f in */SKILL.md; do ln -s "$PWD/${f%/SKILL.md}" ~/.claude/skills/; done
+   ```
+
+   If a link with the same name is already there, `ln` does not replace it. Remove the old link first.
+
+3. Link the agent files of each skill into `~/.claude/agents/`. Claude Code reads subagents only from that folder.
+
+   ```bash
+   mkdir -p ~/.claude/agents && for f in */agents/*.md; do ln -s "$PWD/$f" ~/.claude/agents/; done
+   ```
+
+4. Start a new Claude Code session. Then the skills are available.
+
+## Notes for `impeccable`
+
+- The skill files come from the `plugin/skills/impeccable` folder of the source repo. That build uses `${CLAUDE_SKILL_DIR}`, so it works from a global install.
+- The agent files in `impeccable/agents/` come from the `.claude/agents` folder of the source repo.
+- One local change: in `impeccable/agents/impeccable-asset-producer.md`, the path `.claude/skills/impeccable/` is now `~/.claude/skills/impeccable/`.
+- The skill uses a native engine binary. The launcher (`impeccable/scripts/impeccable`) downloads it to `~/.impeccable/bin/` on the first run and verifies its checksum.
+- The plugin hooks of the source repo are not installed. Thus the design detector does not run automatically after each edit.
+- `impeccable/LICENSE` and `impeccable/NOTICE.md` are the license and notice files of the source repo.
+
+## Notes for the Matt Pocock skills
+
+- The skill files come from the `skills/<bucket>/<skill>` folders of the source repo. There are no local changes.
+- The source repo groups the skills into buckets. This repo keeps each skill at the root, because some skills refer to others with paths such as `../retro/SKILL.md`.
+- `licenses/mattpocock-skills/LICENSE` is the license file of the source repo.
+- The `deprecated` bucket of the source repo is not here.
+- The skills have no subagents. The file `<skill>/agents/openai.yaml` is metadata for Codex, and Claude Code ignores it.
+- The hooks of `git-guardrails-claude-code` are not installed. The skill installs them when you run it.
+- Run `/setup-matt-pocock-skills` one time in each project repo. It sets the issue tracker, the triage labels, and the docs folder that the other skills use.
+- Do not also install the `mattpocock-skills` plugin. If you install the two, each promoted skill shows two times.
+
+The table shows the bucket of each skill.
+
+| Bucket | Meaning in the source repo | Skills |
+|---|---|---|
+| `engineering` | Daily code work. The plugin includes these. | `ask-matt`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `implement`, `implement-spec`, `improve-codebase-architecture`, `pr`, `prototype`, `research`, `retro`, `setup-matt-pocock-skills`, `tdd`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `wizard` |
+| `productivity` | Daily workflow tools that are not for code. The plugin includes these. | `grill-me`, `grilling`, `handoff`, `teach`, `to-questionnaire`, `wait-what`, `writing-for-agents` |
+| `misc` | Skills that the author uses rarely. | `git-guardrails-claude-code`, `migrate-to-shoehorn`, `scaffold-exercises`, `setup-pre-commit` |
+| `in-progress` | Beta skills. | `chief-of-staff`, `claude-handoff`, `loop-me`, `setup-ts-deep-modules`, `software-factory`, `writing-beats`, `writing-fragments`, `writing-shape` |
+
+## Update a skill
+
+1. Get the new version from the source repo.
+2. Replace the skill folder, with its `agents/` folder.
+3. Apply the local changes again.
+4. Update the version in the table above.
