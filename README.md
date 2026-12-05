@@ -12,30 +12,24 @@ A personal collection of agent skills for Claude Code.
 
 | Skill | Source | Version | License |
 |---|---|---|---|
-| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 4.10.0 (commit `b49177d`, 2026-11-18) | Apache-2.0 |
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 4.13.1 (commit `fd00b34`, 2026-12-04) | Apache-2.0 |
 | 39 skills, see [Notes for the Matt Pocock skills](#notes-for-the-matt-pocock-skills) | [mattpocock/skills](https://github.com/mattpocock/skills) | 1.3.2 (commit `bbadaa6`, 2026-11-27) | MIT |
-| 68 skills, see [Notes for the pstack skills](#notes-for-the-pstack-skills) | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | 0.9.158 (commit `1ab6b82`, 2026-11-26) | MIT |
+| 68 skills, see [Notes for the pstack skills](#notes-for-the-pstack-skills) | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | 0.9.176 (commit `ba33fc8`, 2026-12-05) | MIT |
 
 ## Install on a machine
 
 Use symbolic links. Then the repo stays the single source of the skill files.
 
 1. Clone this repo.
-2. Link each skill folder into `~/.claude/skills/`.
+2. Link the skills and the agents. The script skips each skill that an installed plugin provides.
 
    ```bash
-   mkdir -p ~/.claude/skills && for f in */SKILL.md; do ln -s "$PWD/${f%/SKILL.md}" ~/.claude/skills/; done
+   tools/link-skills.sh
    ```
 
-   If a link with the same name is already there, `ln` does not replace it. Remove the old link first.
+   The script removes an old link of such a skill, if the link points into this repo. Run it again after each plugin install or update.
 
-3. Link the agent files of each skill into `~/.claude/agents/`. Claude Code reads subagents only from that folder.
-
-   ```bash
-   mkdir -p ~/.claude/agents && for f in */agents/*.md; do ln -s "$PWD/$f" ~/.claude/agents/; done
-   ```
-
-4. Start a new Claude Code session. Then the skills are available.
+3. Start a new Claude Code session. Then the skills are available.
 
 ## Notes for `impeccable`
 
@@ -55,7 +49,7 @@ Use symbolic links. Then the repo stays the single source of the skill files.
 - The skills have no subagents. The file `<skill>/agents/openai.yaml` is metadata for Codex, and Claude Code ignores it.
 - The hooks of `git-guardrails-claude-code` are not installed. The skill installs them when you run it.
 - Run `/setup-matt-pocock-skills` one time in each project repo. It sets the issue tracker, the triage labels, and the docs folder that the other skills use.
-- Do not also install the `mattpocock-skills` plugin. If you install the two, each promoted skill shows two times.
+- The `mattpocock-skills` plugin is the channel for the 27 skills in its `plugin.json`. The plugin updates itself. `tools/link-skills.sh` does not link these skills, so each skill shows one time. The copies in this repo are a backup.
 
 The table shows the bucket of each skill.
 
@@ -94,7 +88,7 @@ To update the pstack skills, do these steps:
    python3 tools/localize-pstack.py /path/to/pstack-claude/plugins/pstack
    ```
 
-3. Link the new skills and agents. Use the commands in "Install on a machine".
+3. Link the new skills and agents. Run `tools/link-skills.sh`.
 4. Update the version in the table above.
 
 ## Update a skill
