@@ -31,7 +31,7 @@ Inside potato-poteto-mode, the **Babysit** playbook ([`../potato-poteto-mode/pla
    gh pr view <number> --json number,title,state,mergeable,reviewDecision,statusCheckRollup,mergeStateStatus,comments,reviews
    ```
 
-   When `gh pr view` fails with a GraphQL refusal, as in a Claude Code cloud session, take status from the watcher at `skills/poteto-mode/scripts/watch-pr/watch-pr` under the installed plugin, with `--owner <owner> --repo <repo> --pr <number> --status-only`. It reads the PR over REST there. In the row of its JSON, a conflict is `facts.mergeable` `CONFLICTING`, failing checks are listed in `ci.failed`, and unresolved review threads are in `threads`. Read comments, reviews, and CI logs with the REST commands in [Reading a PR from a Claude Code cloud session](../potato-poteto-mode/references/cloud-session-pr-reads.md).
+   When `gh pr view` fails with a GraphQL refusal, as in a Claude Code cloud session, take status from the watcher at `skills/potato-poteto-mode/scripts/watch-pr/watch-pr` under the installed plugin, with `--owner <owner> --repo <repo> --pr <number> --status-only`. It reads the PR over REST there. In the row of its JSON, a conflict is `facts.mergeable` `CONFLICTING`, failing checks are listed in `ci.failed`, and unresolved review threads are in `threads`. Read comments, reviews, and CI logs with the REST commands in [Reading a PR from a Claude Code cloud session](../potato-poteto-mode/references/cloud-session-pr-reads.md).
 
 2. **Triage in priority order.**
    - Merge conflicts (`mergeStateStatus == DIRTY`): run the **potato-fix-merge-conflicts** skill. Force-push only if the branch is yours and not shared.
