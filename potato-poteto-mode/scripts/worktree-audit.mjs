@@ -27,7 +27,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 
-import { candidates, rethrowUnlessRemoved } from "../../reflect/scripts/find-transcript.mjs";
+import { candidates, rethrowUnlessRemoved } from "../../potato-reflect/scripts/find-transcript.mjs";
 
 const known = (value) => ({ known: true, value });
 const UNKNOWN = Object.freeze({ known: false });
