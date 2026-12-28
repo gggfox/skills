@@ -91,6 +91,16 @@ To update the pstack skills, do these steps:
 3. Link the new skills and agents. Run `tools/link-skills.sh`.
 4. Update the version in the table above.
 
+## Checks
+
+Run this command from the repo root before each commit that changes a skill file:
+
+```bash
+python3 tools/check-skills.py
+```
+
+The script needs Python 3 and no other package. It checks the frontmatter of each `SKILL.md`, the script paths and the relative links in the Markdown files, the skill counts in this README, and the relative imports in the `.mjs` and `.py` files. The GitHub workflow `.github/workflows/check.yml` runs it on each pull request and on each push to `main`.
+
 ## Update a skill
 
 1. Get the new version from the source repo.
